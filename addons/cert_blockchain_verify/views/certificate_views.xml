@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_d2_certificate_tree" model="ir.ui.view">
+        <field name="name">d2.digital.certificate.tree</field>
+        <field name="model">d2.digital.certificate</field>
+        <field name="arch" type="xml">
+            <tree string="Chung chi &amp; Hoc lieu so">
+                <field name="code"/>
+                <field name="title"/>
+                <field name="holder_name"/>
+                <field name="doc_type"/>
+                <field name="issue_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'anchored'"
+                       decoration-success="state == 'valid'"
+                       decoration-danger="state in ('tampered', 'revoked')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_d2_certificate_form" model="ir.ui.view">
+        <field name="name">d2.digital.certificate.form</field>
+        <field name="model">d2.digital.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Chung chi &amp; Hoc lieu so">
+                <header>
+                    <button name="action_anchor_blockchain" string="Ghi len Blockchain (SHA-256)" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_verify_integrity" string="Kiem tra tinh toan ven" type="object" class="btn-primary" invisible="state == 'draft'"/>
+                    <button name="action_revoke" string="Thu hoi" type="object" class="btn-secondary" invisible="state in ('draft', 'revoked')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,anchored,valid,tampered,revoked"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Thong tin chung">
+                            <field name="code"/>
+                            <field name="title"/>
+                            <field name="holder_name"/>
+                            <field name="doc_type"/>
+                            <field name="issue_date"/>
+                        </group>
+                        <group string="Tai lieu dinh kem">
+                            <field name="attachment_file" filename="attachment_name"/>
+                            <field name="attachment_name" invisible="1"/>
+                            <field name="content_data"/>
+                        </group>
+                    </group>
+                    <group string="Thong tin xac thuc Blockchain">
+                        <field name="data_hash"/>
+                        <field name="tx_hash"/>
+                        <field name="block_timestamp"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_d2_certificate" model="ir.actions.act_window">
+        <field name="name">Xac thuc Chung chi &amp; Hoc lieu</field>
+        <field name="res_model">d2.digital.certificate</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_d2_root" name="Blockchain Edu" sequence="10"/>
+    <menuitem id="menu_d2_certificate" name="Chung chi &amp; Hoc lieu so" parent="menu_d2_root" action="action_d2_certificate" sequence="10"/>
+</odoo>
